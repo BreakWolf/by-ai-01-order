@@ -17,6 +17,6 @@ use_cases:
     - name: cancelOrder, remark: 取消訂單
 
 status_transitions:
-    - from: none, to: pending, event: createOrder
+    - initialState: pending
     - from: pending, to: paid, event: payOrder
     - from: pending, to: cancelled, event: cancelOrder
