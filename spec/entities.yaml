@@ -1,0 +1,22 @@
+entity: Order
+fields:
+    - name: id, type: guid
+    - name: amount, type: decimal
+    - name: status, type: string
+    - name: created_at, type: datetime
+    - name: updated_at, type: datetime
+status:
+    - pending
+    - paid
+    - cancelled
+
+service: orderService
+use_cases: 
+    - name: createOrder, remark: 建立訂單
+    - name: payOrder, remark: 付款
+    - name: cancelOrder, remark: 取消訂單
+
+status_transitions:
+    - from: none, to: pending, event: createOrder
+    - from: pending, to: paid, event: payOrder
+    - from: pending, to: cancelled, event: cancelOrder
