@@ -31,10 +31,31 @@
     - 如: `OrderService` 裡面應該會有 `createOrder()`, `payOrder()`, `cancelOrder()`
 3. `service` 的 method 都回傳 Result<T>
     ```
-        sealed interface Result<T> {
-            record Success<T>(T data) implements Result<T> {}
-            record Failure<T>(String message) implements Result<T> {}
-        }    
+        interface Result<T> {}
+
+        class Success<T> implements Result<T> {
+            private final T data;
+
+            public Success(T data) {
+                this.data = data;
+            }
+
+            public T getData() {
+                return data;
+            }
+        }
+
+        class Failure<T> implements Result<T> {
+            private final String message;
+
+            public Failure(String message) {
+                this.message = message;
+            }
+
+            public String getMessage() {
+                return message;
+            }
+        }
     ```
 4. `query`的命名為 `{OOXX}Query`，原則同 `service`
     - 輸出多筆的時候，動詞用 `Find`，單筆用 `Get`
